@@ -1,0 +1,25 @@
+.toast {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  padding: 8px;
+  border: 1px solid lightskyblue;
+  border-radius: 8px;
+  gap: 8px;
+}
+
+.toast p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.toast button {
+  width: fit-content;
+  height: fit-content;
+  text-align: center;
+  padding: 6px;
+  line-height: 1;
+  font-family: monospace;
+  grid-row: 1;
+  grid-column: 2;
+}
