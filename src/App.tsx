@@ -14,7 +14,11 @@ function App() {
         value={title}
         onChange={(e) => setTitle(e.target.value)}
       />
-      <input value={message} onChange={(e) => setMessage(e.target.value)} />
+      <input
+        placeholder="message"
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+      />
       <button
         type="button"
         onClick={() => toastController.showToast({ title, message })}
