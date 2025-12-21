@@ -1,10 +1,10 @@
 import { Component } from "react";
-import type { ToasterController, IToast } from "./model";
+import type { IToast, ToasterControl } from "./model";
 import { Toast } from "./Toast";
 import s from "./Toaster.module.css";
 
 type ToasterProps = {
-  controller: ToasterController;
+  control: ToasterControl;
 };
 
 type ToaserState = {
@@ -18,11 +18,11 @@ export class Toaster extends Component<ToasterProps, ToaserState> {
       toasts: [],
     };
 
-    props.controller._setToasts = (toasts) => {
+    props.control._setToastsSetter((toasts) => {
       this.setState({
         toasts,
       });
-    };
+    });
   }
 
   render() {
@@ -33,7 +33,7 @@ export class Toaster extends Component<ToasterProps, ToaserState> {
             <Toast
               title={toast.title}
               message={toast.message}
-              onClick={() => this.props.controller.closeToast(toast.id)}
+              onClick={() => this.props.control.closeToast(toast.id)}
               timestamp={`${toast.time.getHours()}:${toast.time.getMinutes()}`}
             />
           </li>

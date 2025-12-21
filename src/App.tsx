@@ -4,7 +4,7 @@ import { Alert, useAlert } from "./components/alert";
 import "./App.css";
 
 const ToasterForm = () => {
-  const controller = useToaster();
+  const { control, showToast } = useToaster();
 
   return (
     <>
@@ -14,9 +14,7 @@ const ToasterForm = () => {
           e.preventDefault();
           const form = e.target as HTMLFormElement;
           const formData = new FormData(form);
-          controller.showToast(
-            Object.fromEntries(formData.entries()) as ToastData
-          );
+          showToast(Object.fromEntries(formData.entries()) as ToastData);
           form.reset();
         }}
       >
@@ -25,7 +23,7 @@ const ToasterForm = () => {
         <button>Show Toast</button>
       </form>
       <div className="toaster-container">
-        <Toaster controller={controller} />
+        <Toaster control={control} />
       </div>
     </>
   );
