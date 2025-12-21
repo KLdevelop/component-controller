@@ -11,10 +11,7 @@ type ToaserState = {
   toasts: IToast[];
 };
 
-export class Toaster extends Component<
-  ToasterProps,
-  ToaserState
-> {
+export class Toaster extends Component<ToasterProps, ToaserState> {
   constructor(props: ToasterProps) {
     super(props);
     this.state = {
@@ -37,7 +34,7 @@ export class Toaster extends Component<
               title={toast.title}
               message={toast.message}
               onClick={() => this.props.controller.closeToast(toast.id)}
-              timestamp={toast.time.toDateString()}
+              timestamp={`${toast.time.getHours()}:${toast.time.getMinutes()}`}
             />
           </li>
         ))}
