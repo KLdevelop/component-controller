@@ -1,7 +1,7 @@
 import { Component } from "react";
 import type { ToasterController, IToast } from "./model";
 import { Toast } from "./Toast";
-import s from "./ToastContainer.module.css";
+import s from "./Toaster.module.css";
 
 type ToasterProps = {
   controller: ToasterController;
