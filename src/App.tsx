@@ -1,33 +1,39 @@
-import { useState } from "react";
 import { Toaster, useToaster } from "./components/toaster";
+import type { ToastData } from "./components/toaster/model";
 import "./App.css";
 
-function App() {
-  const toastController = useToaster();
-  const [title, setTitle] = useState("");
-  const [message, setMessage] = useState("");
+const ToasterForm = () => {
+  const controller = useToaster();
 
   return (
     <>
-      <input
-        placeholder="title"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-      <input
-        placeholder="message"
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-      />
-      <button
-        type="button"
-        onClick={() => toastController.showToast({ title, message })}
+      <form
+        className="toaster-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const form = e.target as HTMLFormElement;
+          const formData = new FormData(form);
+          controller.showToast(
+            Object.fromEntries(formData.entries()) as ToastData
+          );
+          form.reset();
+        }}
       >
-        Show Toast
-      </button>
-      <footer>
-        <Toaster controller={toastController} />
-      </footer>
+        <input placeholder="title" name="title" />
+        <input placeholder="message" name="message" />
+        <button>Show Toast</button>
+      </form>
+      <div className="toaster-container">
+        <Toaster controller={controller} />
+      </div>
+    </>
+  );
+};
+
+function App() {
+  return (
+    <>
+      <ToasterForm />
     </>
   );
 }
