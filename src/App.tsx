@@ -1,5 +1,6 @@
 import { Toaster, useToaster } from "./components/toaster";
 import type { ToastData } from "./components/toaster/model";
+import { Alert, useAlert } from "./components/alert";
 import "./App.css";
 
 const ToasterForm = () => {
@@ -30,10 +31,32 @@ const ToasterForm = () => {
   );
 };
 
+const AlertButton = () => {
+  const { control, alert } = useAlert();
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() =>
+          alert({
+            title: "Alert title",
+            message: "Alert message",
+          })
+        }
+      >
+        Alert!
+      </button>
+      <Alert control={control} />
+    </>
+  );
+};
+
 function App() {
   return (
     <>
       <ToasterForm />
+      <AlertButton />
     </>
   );
 }
