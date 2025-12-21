@@ -1,21 +1,21 @@
 import { Component } from "react";
-import type { ToastContainerController, IToast } from "./model";
+import type { ToasterController, IToast } from "./model";
 import { Toast } from "./Toast";
 import s from "./ToastContainer.module.css";
 
-type ToastContainerProps = {
-  controller: ToastContainerController;
+type ToasterProps = {
+  controller: ToasterController;
 };
 
-type ToastContainerState = {
+type ToaserState = {
   toasts: IToast[];
 };
 
-export class ToastContainer extends Component<
-  ToastContainerProps,
-  ToastContainerState
+export class Toaster extends Component<
+  ToasterProps,
+  ToaserState
 > {
-  constructor(props: ToastContainerProps) {
+  constructor(props: ToasterProps) {
     super(props);
     this.state = {
       toasts: [],
@@ -30,7 +30,7 @@ export class ToastContainer extends Component<
 
   render() {
     return (
-      <ul className={s.toastContainer}>
+      <ul className={s.toaster}>
         {this.state.toasts.map((toast) => (
           <li key={toast.id}>
             <Toast

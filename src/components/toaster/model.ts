@@ -10,13 +10,13 @@ export type IToast = ToastData & {
   time: Date;
 };
 
-export type ToastContainerMethods = {
+export type ToasterMethods = {
   showToast(toast: ToastData): ToastId;
   getToast(id: ToastId): IToast | undefined;
   closeToast(id: ToastId): void;
 };
 
-export class ToastContainerController implements ToastContainerMethods {
+export class ToasterController implements ToasterMethods {
   private _nextToastId: ToastId = 1;
 
   private readonly _toasts: Map<ToastId, IToast> = new Map();

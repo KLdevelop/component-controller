@@ -1,15 +1,19 @@
 import { useState } from "react";
-import { ToastContainer, useToastController } from "./components/toast";
+import { Toaster, useToaster } from "./components/toaster";
 import "./App.css";
 
 function App() {
-  const toastController = useToastController();
+  const toastController = useToaster();
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
 
   return (
     <>
-      <input placeholder="title" value={title} onChange={(e) => setTitle(e.target.value)} />
+      <input
+        placeholder="title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+      />
       <input value={message} onChange={(e) => setMessage(e.target.value)} />
       <button
         type="button"
@@ -18,7 +22,7 @@ function App() {
         Show Toast
       </button>
       <footer>
-        <ToastContainer controller={toastController} />
+        <Toaster controller={toastController} />
       </footer>
     </>
   );
